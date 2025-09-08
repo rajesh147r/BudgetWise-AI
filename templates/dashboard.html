@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - BudgetWise AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        img { border: 2px solid #444; border-radius: 8px; margin-top: 10px; }
+        table { border-collapse: collapse; width: 60%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #4CAF50; color: white; }
+    </style>
+</head>
+<body>
+    <h2>📊 Welcome {{ username }}!</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <h3>Add Expense</h3>
+    <form method="POST" action="{{ url_for('add_expense') }}">
+        Date: <input type="date" name="date" required>
+        Amount: <input type="number" name="amount" step="0.01" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Expense Chart</h3>
+    {% if plot_url %}
+        <img src="data:image/png;base64,{{ plot_url }}" alt="Expense Graph">
+    {% else %}
+        <p>No expenses yet. Add some to see your graph!</p>
+    {% endif %}
+
+    <h3>📅 Monthly Breakdown</h3>
+    {% if tables %}
+        {% for table in tables %}
+            {{ table|safe }}
+        {% endfor %}
+    {% else %}
+        <p>No data available.</p>
+    {% endif %}
+</body>
+</html>

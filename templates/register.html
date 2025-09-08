@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - BudgetWise AI</title>
+</head>
+<body>
+    <h2>📝 Register</h2>
+    <form method="POST">
+        Username: <input type="text" name="username" required><br><br>
+        Password: <input type="password" name="password" required><br><br>
+        Occupation: 
+        <select name="occupation">
+            <option value="student">Student</option>
+            <option value="employee">Employee</option>
+        </select><br><br>
+        City Type: 
+        <select name="city_type">
+            <option value="tier1">Tier 1</option>
+            <option value="tier2">Tier 2</option>
+        </select><br><br>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</body>
+</html>
